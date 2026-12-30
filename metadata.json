@@ -1,0 +1,6 @@
+{
+  "name": "Pharma Sales Intelligence",
+  "description": "Sales performance, regional insights, portfolio trends, opportunity tracking, billing checks, search, strategy planning, and monthly management reports for Antila Lifescience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

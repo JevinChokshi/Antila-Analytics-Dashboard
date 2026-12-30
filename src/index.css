@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-fluent-accent: #0f6cbd;
+  --color-fluent-accent-hover: #115ea3;
+  --color-fluent-accent-dark: #4ba3e3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background:
+      radial-gradient(1200px 700px at 8% -10%, rgba(15, 108, 189, 0.08), transparent 60%),
+      radial-gradient(900px 600px at 95% 0%, rgba(14, 122, 77, 0.06), transparent 55%),
+      linear-gradient(180deg, #f5f8fc 0%, #eef3f9 100%);
+    background-attachment: fixed;
+    color: #0f172a;
+    min-height: 100vh;
+  }
+
+  html.dark body {
+    background:
+      radial-gradient(1100px 700px at 10% -10%, rgba(75, 163, 227, 0.11), transparent 60%),
+      radial-gradient(900px 600px at 92% 0%, rgba(52, 211, 153, 0.06), transparent 55%),
+      linear-gradient(180deg, #091019 0%, #0d1623 100%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.04);
+  }
+}
+
+.ambient-blob {
+  animation: subtleFloat 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob {
+    animation: none;
+  }
+}
+
+/* Leaflet overrides for light/dark theme harmony */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #eaf0f6;
+  z-index: 1;
+}
+html.dark .leaflet-container {
+  background: #101926;
+}
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.72) invert(1) contrast(1.08) hue-rotate(195deg) saturate(0.35);
+}
+html.dark .leaflet-control-attribution {
+  background: rgba(17, 26, 38, 0.85) !important;
+  color: #94a3b8 !important;
+}
+html.dark .leaflet-control-attribution a {
+  color: #60a5fa !important;
+}
+html.dark .leaflet-control-zoom a {
+  background: #182334 !important;
+  color: #e2e8f0 !important;
+  border-color: #243244 !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+}
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip {
+  background: #182334;
+  color: #f1f5f9;
+  border: 1px solid #243244;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
